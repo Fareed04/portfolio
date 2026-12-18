@@ -1,0 +1,14 @@
+<section class="demo" id="availability">
+    <h2>Try the booking rule</h2>
+    <p>These are fictional reservations. Django checks the times you choose without saving a booking. A car can leave as soon as its previous trip ends.</p>
+    <form method="get" action="#availability">
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <div>{{ field.label_tag }} {{ field }} {{ field.errors }}</div>
+        {% endfor %}
+        <button class="primary">Check availability</button>
+    </form>
+    {% if checked %}
+        <p role="status"><strong>{% if available %}Available for the full trip · {{ available|join:", " }}{% else %}Both cars have a conflict. Try starting at 11:00 when Car A returns.{% endif %}</strong></p>
+    {% endif %}
+</section>

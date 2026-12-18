@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ profile.name }} | Python backend engineering{% endblock %}</title>
+    <meta name="description" content="{% block description %}Fareed Ologundudu builds Python and Django applications for business automation, AI integration and data analysis.{% endblock %}">
+    <link rel="icon" href="{% static 'home/mark.svg' %}">
+    <link rel="stylesheet" href="{% static 'home/site.css' %}">
+    <link rel="stylesheet" href="{% static 'home/diagrams.css' %}">
+    {% block extra_head %}{% endblock %}
+    <script defer src="{% static 'home/site.js' %}"></script>
+</head>
+<body>
+<header>
+    <nav aria-label="Main" class="wrap">
+        <a class="brand" href="{% url 'home' %}"><img src="{% static 'home/mark.svg' %}" width="34" height="34" alt=""> {{ profile.name }}</a>
+        <a href="{% url 'home' %}#about">About</a>
+        <a href="{% url 'home' %}#projects">Projects</a>
+        <a href="{% url 'home' %}#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button id="theme" hidden aria-label="Dark mode" aria-pressed="false">◐</button>
+    </nav>
+</header>
+<main class="wrap">{% block main %}{% endblock %}</main>
+<footer id="contact">
+    <div class="wrap">
+        <h2>Get in touch</h2>
+        <p>I'm interested in Python backend roles and business automation projects.</p>
+        <div class="actions">
+            <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+            {% if not project or project.github %}<a href="{{ profile.github }}">GitHub ↗</a>{% endif %}
+            <a href="{{ profile.linkedin }}">LinkedIn ↗</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
