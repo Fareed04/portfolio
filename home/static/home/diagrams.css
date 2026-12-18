@@ -1,0 +1,39 @@
+.diagram small { color: #394b73 }
+.ticket, .quiz, .ledger {
+    width: min(88%, 350px);
+    padding: 1em 1.3em;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 6px 12px #16374712;
+}
+.ticket b { float: right; background: #ffe2cc; color: #862908; padding: 0 .65em; border-radius: 5px }
+.ticket > strong { display: block; font-size: 1.14em }
+.dependency { border-left: 3px solid #22806b; margin: .55em 0 0 .35em; padding-left: 1em }
+.quiz { box-shadow: 0 6px #edf0ff, 0 12px #adbafa; margin-bottom: 12px }
+.quiz > div { display: flex; justify-content: space-between; gap: .45em }
+.quiz > strong { display: block; margin: .6em 0 }
+.answers span { padding: .3em .55em; background: #f0f2f7; border-radius: 5px; font-size: .83em }
+.answers span:nth-child(2) { color: #135c48; background: #ceefdf; font-weight: bold }
+.progress { margin-top: 1em }
+.progress i { height: 4px; background: #e6e9fa; flex: 1 }
+.progress i:nth-child(-n+3) { background: #3042cd }
+.transcript { width: min(80%, 320px) }
+.transcript svg { display: block; width: 90%; margin: .4em auto }
+.bubble { padding: .5em 1em; border-radius: 16px 16px 16px 0; width: fit-content; background: white; font-weight: 600 }
+.bubble:last-child { background: #4931ad; color: white; border-radius: 16px 16px 0; margin-left: auto }
+.puzzle {
+    position: relative; width: 10.4em; aspect-ratio: 1; background:
+        repeating-conic-gradient(#aa714f 0 25%, #fff8e6 0 50%) 0 0 / 25% 25%;
+    outline: 3px solid #583621;
+}
+.cycle { width: min(94%, 365px); fill: #163747; font-size: 16px }
+.risk { width: min(43%, 168px); text-align: center }
+.risk svg { display: block; width: 100% }
+.churn strong { font-size: 1.5em }
+.ledger { display: grid; grid-template-columns: 58% 42%; gap: .5em 0; align-items: center }
+.ledger strong { text-align: right; white-space: nowrap }
+.ledger svg { width: 70%; justify-self: end; stroke: #2e42e0; fill: none; stroke-width: 4; overflow: visible }
+@media (max-width: 410px) {
+    .diagram small { font-size: 1em }
+    .answers span { padding: .3em }
+}
