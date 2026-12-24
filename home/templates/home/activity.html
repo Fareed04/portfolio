@@ -1,0 +1,35 @@
+<section id="activity" aria-labelledby="activity-title">
+    <div class="activity-line">
+        <h2 id="activity-title">GitHub activity</h2>
+        <a href="{{ profile.github }}">View GitHub profile ↗</a>
+    </div>
+    {% if activity %}
+    <div class="activity-stats">
+        <span><strong>{{ activity.total }}</strong> contributions in 365 days</span>
+        <span><strong>{{ activity.current }}</strong> day{{ activity.current|pluralize }} · {% if activity.stale %}streak at last update{% else %}current streak{% endif %}</span>
+        <span><strong>{{ activity.best }}</strong> day{{ activity.best|pluralize }} · longest in this period</span>
+    </div>
+    <div class="calendar-scroll" tabindex="0" role="region" aria-label="Weekly contribution calendar, most recent on the right">
+        <div class="calendar-grid">
+            <div class="week labels"><span></span><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span></div>
+            {% for week in activity.weeks %}
+            <div class="week">
+                <span>{{ week.month|date:"M" }}</span>
+                {% for day in week.days %}
+                {% if day %}<i class="level-{{ day.level }}" title="{{ day.date|date:'M j, Y' }} · {{ day.count }} contribution{{ day.count|pluralize }}"></i>{% else %}<span></span>{% endif %}
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="activity-line calendar-note">
+        <span>Through {{ activity.end|date:"j M Y" }} · Includes commits, issues, pull requests and reviews</span>
+        <span class="scale">Less <i></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i> More</span>
+    </div>
+    {% if activity.recent %}
+    <p>Recent pushes to
+        {% for url, name in activity.recent %}<a href="{{ url }}">{{ name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+    </p>
+    {% endif %}
+    {% endif %}
+</section>

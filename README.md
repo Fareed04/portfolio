@@ -80,3 +80,17 @@ Back up the database, WSGI file and static file mapping before updating. Use a f
 5. Reload the app and check the homepage, project pages, booking demo and CV. If verification fails, restore the previous WSGI configuration, environment and static mapping.
 
 </details>
+
+## GitHub activity
+
+Run `python manage.py refresh_github` once, then schedule the same command daily
+in the project directory with the deployment Python environment (for example,
+a PythonAnywhere scheduled task). Use a public-only GitHub token in the
+`GITHUB_TOKEN` environment variable for GraphQL. Without it the command parses
+the public GitHub calendar, which depends on GitHub's HTML structure.
+Recent push links are limited to repositories already featured publicly.
+
+The command replaces the ignored local snapshot only after validating 365
+days. Django caches the summary for an hour and detects new files immediately.
+The homepage never contacts GitHub. A missing snapshot shows a profile link.
+Streaks use UTC and allow the current day to finish before counting a gap.

@@ -96,6 +96,25 @@ h3 a::after { content: ""; position: absolute; inset: 0 }
 .demo select { font: inherit; padding: 8px }
 .errorlist { width: 100% }
 #skills { padding-bottom: 64px }
+#activity { padding: 54px 0; border-bottom: 1px solid var(--line) }
+.activity-line, .activity-stats, .scale { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap }
+.activity-line { justify-content: space-between }
+.activity-stats { margin: 24px 0; gap: .4rem 2rem }
+.activity-stats strong { color: var(--accent); font-size: 1.35rem; margin-right: .2em }
+.calendar-scroll { overflow-x: auto; direction: rtl; padding-bottom: 8px }
+.calendar-grid { direction: ltr; min-width: 800px; display: flex; gap: 3px; font-size: .8rem; color: var(--muted) }
+.week { flex: 1; min-width: 0; display: grid; grid-template-rows: 24px repeat(7, 1fr); gap: 3px }
+.week span { width: 0; line-height: 1 }
+.week.labels { flex: 0 0 32px; align-items: center }
+#activity i { display: block; aspect-ratio: 1; width: 100%; border-radius: 2px; background: color-mix(in srgb, var(--accent) var(--strength, 0%), var(--wash)) }
+#activity i:hover { outline: 1px solid var(--ink) }
+.level-1 { --strength: 25% }
+.level-2 { --strength: 48% }
+.level-3 { --strength: 74% }
+.level-4 { --strength: 100% }
+.calendar-note { color: var(--muted); font-size: .875rem; margin-top: 8px }
+.scale { gap: 4px }
+#activity .scale i { width: 13px }
 #skills h2, .detail h2 { margin: 54px 0 24px }
 .columns { grid-template-columns: repeat(3,1fr) }
 .credentials a { gap: 16px }

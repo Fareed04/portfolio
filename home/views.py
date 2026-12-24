@@ -1,16 +1,18 @@
 from django.http import Http404
 from django.shortcuts import render
+from django.utils.timezone import localdate
 
 from .booking_demo import AvailabilityForm, available_cars
 from .content import CERTIFICATIONS, EARLIER_PROJECTS
 from .engineering import ENGINEERING
+from .github_activity import LOGIN, activity
 
 PROJECTS = ENGINEERING + EARLIER_PROJECTS
 PROFILE = {
     "name": "Fareed Ologundudu",
     "email": "ologundudufareed@gmail.com",
     "linkedin": "https://linkedin.com/in/fareed-ologundudu-129506249",
-    "github": "https://github.com/Fareed04",
+    "github": f"https://github.com/{LOGIN}",
 }
 
 
@@ -20,6 +22,7 @@ def home(request):
         "projects": PROJECTS,
         "categories": list(dict.fromkeys(p["filter_category"] for p in PROJECTS)),
         "certifications": CERTIFICATIONS,
+        "activity": activity(localdate()),
     }
     return render(request, "home/home.html", context)
 
