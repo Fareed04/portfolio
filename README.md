@@ -83,9 +83,7 @@ Back up the database, WSGI file and static file mapping before updating. Use a f
 
 ## GitHub activity
 
-Run `python manage.py refresh_github` once, then schedule the same command daily
-in the project directory with the deployment Python environment (for example,
-a PythonAnywhere scheduled task). Use a public-only GitHub token in the
+Run `python manage.py refresh_github` once at deployment. GitHub Actions requests the public /github-activity/ summary every six hours. The endpoint refreshes snapshots older than three hours and throttles repeated attempts. Use a public-only GitHub token in the
 `GITHUB_TOKEN` environment variable for GraphQL. Without it the command parses
 the public GitHub calendar, which depends on GitHub's HTML structure.
 Recent push links are limited to repositories already featured publicly.

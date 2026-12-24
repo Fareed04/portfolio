@@ -1,0 +1,13 @@
+name: Refresh GitHub activity
+on:
+  schedule:
+    - cron: "21 1,7,13,19 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Request the public contribution summary
+        run: curl --fail --show-error --silent --max-time 45 https://fareed04.pythonanywhere.com/github-activity/

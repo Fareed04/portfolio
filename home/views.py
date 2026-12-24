@@ -1,11 +1,12 @@
-from django.http import Http404
+from django.http import Http404, JsonResponse
+from django.views.decorators.http import require_GET
 from django.shortcuts import render
 from django.utils.timezone import localdate
 
 from .booking_demo import AvailabilityForm, available_cars
 from .content import CERTIFICATIONS, EARLIER_PROJECTS
 from .engineering import ENGINEERING
-from .github_activity import LOGIN, activity
+from .github_activity import LOGIN, activity, refresh_if_due
 
 PROJECTS = ENGINEERING + EARLIER_PROJECTS
 PROFILE = {
@@ -25,6 +26,19 @@ def home(request):
         "activity": activity(localdate()),
     }
     return render(request, "home/home.html", context)
+
+
+@require_GET
+def github_summary(request):
+    today = localdate()
+    try:
+        refresh_if_due(today)
+    except (OSError, ValueError, KeyError, TypeError):
+        return JsonResponse({"error": "Refresh failed"}, status=503)
+    stats = activity(today)
+    if not stats or stats["stale"]:
+        return JsonResponse({"error": "Calendar unavailable"}, status=503)
+    return JsonResponse({key: stats[key] for key in ("end", "total", "current", "best")})
 
 
 def project_detail(request, project_id):

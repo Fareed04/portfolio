@@ -32,6 +32,18 @@ class ActivityTests(SimpleTestCase):
         self.assertContains(response, "View GitHub profile")
         self.assertNotContains(response, "current streak")
 
+    def test_summary_refreshes_once_and_only_exposes_totals(self):
+        github.cache.delete("github:refresh")
+        self.addCleanup(github.cache.delete, "github:refresh")
+        with patch.object(github, "fetch_counts", return_value=self.counts) as fetch, patch.object(
+            github, "recent_projects", return_value=[]
+        ):
+            for _ in range(2):
+                result = self.client.get("/github-activity/")
+                self.assertEqual(result.status_code, 200)
+                self.assertEqual(set(result.json()), {"total", "current", "best", "end"})
+            fetch.assert_called_once()
+
     def test_partial_refresh_preserves_calendar(self):
         with patch.object(github, "fetch_counts", return_value=self.counts), patch.object(
             github, "recent_projects", side_effect=TimeoutError

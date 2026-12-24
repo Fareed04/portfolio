@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import time
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from tempfile import NamedTemporaryFile
@@ -125,6 +126,17 @@ def refresh(today):
                             delete=False) as output:
         json.dump({"counts": counts, "recent": recent}, output)
     os.replace(output.name, SNAPSHOT)
+
+
+def refresh_if_due(today):
+    """Limit upstream requests even if the public summary is polled often."""
+    try:
+        if time.time() - SNAPSHOT.stat().st_mtime < 3 * 3600:
+            return
+    except FileNotFoundError:
+        pass
+    if cache.add("github:refresh", True, timeout=900):
+        refresh(today)
 
 
 def activity(today):
